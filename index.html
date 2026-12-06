@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132238">
+<title>Amar CRM — Шахматка недвижимости</title>
+<style>
+:root{--nav:#132238;--nav2:#1e3552;--bg:#f3f6fa;--card:#fff;--text:#172435;--muted:#6b7a90;--line:#e1e8f0;--blue:#2563eb;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--purple:#7c3aed}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;background:var(--blue);color:white;font-weight:600}button.secondary{background:#e9eef6;color:#20334c}button.danger{background:#dc2626}button.small{padding:6px 9px;font-size:12px}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:var(--nav);color:#fff;padding:22px 14px}.brand{font-size:22px;font-weight:800;letter-spacing:.2px;padding:3px 10px 22px}.brand span{color:#7dd3fc}.nav{display:grid;gap:7px}.nav button{background:transparent;text-align:left;color:#c8d4e3;font-weight:600}.nav button.active,.nav button:hover{background:var(--nav2);color:#fff}.sidefoot{font-size:12px;color:#9eb0c7;margin:28px 10px}
+main{min-width:0;padding:24px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.top h1{font-size:26px;margin:0}.sub{color:var(--muted);margin-top:3px}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 3px 14px #1e355208}.stat-label{color:var(--muted);font-size:12px;font-weight:700}.stat-value{font-size:27px;font-weight:800;margin:7px 0 2px}.stat-note{font-size:12px;color:var(--muted)}.panel{margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel h2{font-size:17px;margin:0}.filters{display:flex;gap:8px;flex-wrap:wrap}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid #d4deea;border-radius:8px;padding:10px;background:#fff;color:var(--text);min-width:0;width:100%}.filters input,.filters select{width:auto;min-width:140px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#f8fafc}td{font-size:13px}.badge{display:inline-block;border-radius:99px;padding:4px 8px;font-size:11px;font-weight:800;white-space:nowrap}.b-free{background:#dcfce7;color:#166534}.b-reserved{background:#fef3c7;color:#92400e}.b-sold{background:#fee2e2;color:#991b1b}.b-installment{background:#ede9fe;color:#5b21b6}.b-paid{background:#dbeafe;color:#1d4ed8}
+.chess-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.unit{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;background:white;color:var(--text);min-height:118px;display:flex;flex-direction:column;gap:5px}.unit.free{border-left:5px solid var(--green)}.unit.reserved{border-left:5px solid var(--yellow)}.unit.sold{border-left:5px solid var(--red)}.unit strong{font-size:16px}.unit .price{font-weight:800;margin-top:auto}.unit .meta{font-size:12px;color:var(--muted)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.legend .lgf:before{background:var(--green)}.legend .lgr:before{background:var(--yellow)}.legend .lgs:before{background:var(--red)}
+.page{display:none}.page.active{display:block}.empty{text-align:center;color:var(--muted);padding:25px}.row-actions{display:flex;gap:5px;flex-wrap:wrap}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px}.field label{font-size:12px;font-weight:700;color:#506178}.field.full{grid-column:1/-1}.modal-back{position:fixed;inset:0;background:#0c1728a6;display:none;align-items:center;justify-content:center;padding:15px;z-index:10}.modal-back.open{display:flex}.modal{background:#fff;border-radius:16px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal h2{margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:18px;right:18px;background:#132238;color:white;padding:12px 16px;border-radius:10px;display:none;z-index:20;box-shadow:0 5px 25px #0003}.hint{font-size:12px;color:var(--muted);margin-top:8px}.mobile-nav{display:none}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{padding:10px;position:sticky;top:0;z-index:5}.brand{padding:5px 8px 10px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px 11px}.sidefoot{display:none}main{padding:15px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start;flex-direction:column}.top h1{font-size:22px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+@media(max-width:420px){.cards{gap:8px}.stat{padding:12px}.stat-value{font-size:23px}.chess-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.unit{padding:10px;min-height:112px}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">Amar <span>CRM</span></div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard">▦ Обзор</button>
+    <button data-page="chess">▦ Шахматка</button>
+    <button data-page="clients">♙ Клиенты</button>
+    <button data-page="payments">₽ Платежи</button>
+    <button data-page="reports">▤ Отчёты</button>
+    <button data-page="settings">⚙ Настройки</button>
+  </nav>
+  <div class="sidefoot">Локальная версия · данные хранятся в этом браузере</div>
+</aside>
+<main>
+  <header class="top">
+    <div><h1 id="pageTitle">Обзор</h1><div class="sub" id="pageSub">Общая картина по объектам и платежам</div></div>
+    <div class="top-actions"><button class="secondary" onclick="exportData()">Экспорт данных</button><button onclick="openUnitModal()">＋ Добавить квартиру</button></div>
+  </header>
+
+  <section class="page active" id="page-dashboard">
+    <div class="cards" id="stats"></div>
+    <div class="panel">
+      <div class="panel-head"><h2>Последние платежи</h2><button class="secondary small" onclick="showPage('payments')">Все платежи</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Дата</th><th>Клиент</th><th>Квартира</th><th>Сумма</th><th>Способ</th></tr></thead><tbody id="recentPayments"></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>Квартиры</h2><button class="secondary small" onclick="showPage('chess')">Открыть шахматку</button></div>
+      <div class="legend"><span class="lgf">Свободна</span><span class="lgr">Бронь</span><span class="lgs">Продана</span></div>
+      <div class="chess-grid" id="dashboardUnits" style="margin-top:13px"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-chess">
+    <div class="panel">
+      <div class="panel-head"><h2>Шахматка квартир</h2><div class="filters"><input id="unitSearch" placeholder="Поиск квартиры..." oninput="renderUnits()"><select id="unitStatusFilter" onchange="renderUnits()"><option value="">Все статусы</option><option value="Свободна">Свободна</option><option value="Забронирована">Забронирована</option><option value="Продана">Продана</option></select></div></div>
+      <div class="legend"><span class="lgf">Свободна</span><span class="lgr">Забронирована</span><span class="lgs">Продана</span></div>
+      <div class="chess-grid" id="unitsGrid" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-clients">
+    <div class="panel">
+      <div class="panel-head"><h2>Клиенты</h2><div class="filters"><input id="clientSearch" placeholder="Имя или телефон..." oninput="renderClients()"><button onclick="openClientModal()">＋ Клиент</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th>ФИО</th><th>Телефон</th><th>Квартира</th><th>Цена</th><th>Оплачено</th><th>Остаток</th><th>Действия</th></tr></thead><tbody id="clientsTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-payments">
+    <div class="panel">
+      <div class="panel-head"><h2>Платежи и задолженности</h2><div class="filters"><input id="paymentSearch" placeholder="Поиск..." oninput="renderPayments()"><button onclick="openPaymentModal()">＋ Платёж</button></div></div>
+      <div class="cards" id="paymentStats"></div>
+      <div class="table-wrap"><table><thead><tr><th>Дата</th><th>Клиент</th><th>Квартира</th><th>Сумма</th><th>Способ</th><th>Примечание</th><th></th></tr></thead><tbody id="paymentsTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-reports">
+    <div class="cards" id="reportStats"></div>
+    <div class="panel"><div class="panel-head"><h2>Сводка по квартирам</h2><button class="secondary" onclick="downloadCSV()">Скачать CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Квартира</th><th>Статус</th><th>Цена</th><th>Клиент</th><th>Оплачено</th><th>Долг</th></tr></thead><tbody id="reportTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-settings">
+    <div class="panel"><h2>Настройки и резервная копия</h2><p>Эта базовая версия хранит данные локально в браузере на устройстве. Для переноса на другое устройство экспортируйте JSON и импортируйте его там.</p>
+      <div class="top-actions"><button onclick="exportData()">Экспорт JSON</button><button class="secondary" onclick="document.getElementById('importFile').click()">Импорт JSON</button><input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importData(event)"><button class="danger" onclick="resetData()">Сбросить демо-данные</button></div>
+      <p class="hint">Важно: локальная версия не синхронизируется между устройствами и не предназначена для совместной работы нескольких сотрудников. Для этого потребуется серверная база данных и авторизация.</p>
+    </div>
+    <div class="panel"><h2>Статусы</h2><p><span class="badge b-free">Свободна</span> — квартира доступна для продажи.</p><p><span class="badge b-reserved">Забронирована</span> — временная бронь.</p><p><span class="badge b-sold">Продана</span> — клиент закреплён за квартирой.</p></div>
+  </section>
+</main>
+</div>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='amarCRM_v1';
+const seed={
+ units:[
+  {id:1,number:'A-101',building:'Корпус A',floor:1,rooms:1,area:42,price:350000,status:'Продана',clientId:1},
+  {id:2,number:'A-102',building:'Корпус A',floor:1,rooms:2,area:61,price:480000,status:'Забронирована',clientId:2},
+  {id:3,number:'A-103',building:'Корпус A',floor:1,rooms:1,area:40,price:330000,status:'Свободна',clientId:null},
+  {id:4,number:'A-201',building:'Корпус A',floor:2,rooms:2,area:64,price:510000,status:'Продана',clientId:3},
+  {id:5,number:'A-202',building:'Корпус A',floor:2,rooms:3,area:88,price:690000,status:'Свободна',clientId:null},
+  {id:6,number:'A-203',building:'Корпус A',floor:2,rooms:1,area:43,price:360000,status:'Свободна',clientId:null},
+  {id:7,number:'B-101',building:'Корпус B',floor:1,rooms:2,area:60,price:470000,status:'Продана',clientId:4},
+  {id:8,number:'B-102',building:'Корпус B',floor:1,rooms:1,area:41,price:340000,status:'Свободна',clientId:null}
+ ],
+ clients:[
+  {id:1,name:'Алишер Саидов',phone:'+992 900 111 222',note:'Договор №001'},
+  {id:2,name:'Мадина Каримова',phone:'+992 900 333 444',note:'Бронь до конца месяца'},
+  {id:3,name:'Фаррух Назаров',phone:'+992 900 555 666',note:'Договор №002'},
+  {id:4,name:'Зебо Рахимова',phone:'+992 900 777 888',note:'Договор №003'}
+ ],
+ payments:[
+  {id:1,clientId:1,unitId:1,date:'2026-12-01',amount:100000,method:'Банк',note:'Первый взнос'},
+  {id:2,clientId:1,unitId:1,date:'2026-12-04',amount:50000,method:'Наличные',note:'Часть оплаты'},
+  {id:3,clientId:3,unitId:4,date:'2026-11-28',amount:200000,method:'Банк',note:'Первый взнос'},
+  {id:4,clientId:4,unitId:7,date:'2026-12-03',amount:470000,method:'Банк',note:'Полная оплата'}
+ ],nextId:20
+};
+let db=load();
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.units)&&Array.isArray(v.clients)&&Array.isArray(v.payments))return v}catch(e){}return structuredClone(seed)}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));renderAll()}
+function money(n){return new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(Number(n)||0)+' сомони'}
+function byId(arr,id){return arr.find(x=>x.id===Number(id))}
+function clientName(id){return byId(db.clients,id)?.name||'—'}
+function unitName(id){return byId(db.units,id)?.number||'—'}
+function paid(unitId){return db.payments.filter(p=>p.unitId===Number(unitId)).reduce((s,p)=>s+Number(p.amount||0),0)}
+function balance(u){return Math.max(0,Number(u.price||0)-paid(u.id))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function badge(status){let cls=status==='Свободна'?'b-free':status==='Забронирована'?'b-reserved':'b-sold';return `<span class="badge ${cls}">${esc(status)}</span>`}
+function stat(label,value,note=''){return `<div class="stat"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
+function showPage(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={dashboard:['Обзор','Общая картина по объектам и платежам'],chess:['Шахматка','Квартиры по статусам'],clients:['Клиенты','Покупатели и остатки оплаты'],payments:['Платежи','Поступления и задолженности'],reports:['Отчёты','Сводная информация по объектам'],settings:['Настройки','Резервное копирование данных']};document.getElementById('pageTitle').textContent=names[page][0];document.getElementById('pageSub').textContent=names[page][1]}
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function renderAll(){renderDashboard();renderUnits();renderClients();renderPayments();renderReports()}
+function renderDashboard(){
+ const total=db.units.length,free=db.units.filter(u=>u.status==='Свободна').length,res=db.units.filter(u=>u.status==='Забронирована').length,sold=db.units.filter(u=>u.status==='Продана').length;
+ const revenue=db.payments.reduce((s,p)=>s+Number(p.amount||0),0),debt=db.units.filter(u=>u.status==='Продана').reduce((s,u)=>s+balance(u),0);
+ document.getElementById('stats').innerHTML=stat('Всего квартир',total,'Все объекты')+stat('Свободно',free,'Доступно для продажи')+stat('Продано',sold,`Бронь: ${res}`)+stat('Получено платежей',money(revenue),`Долг по проданным: ${money(debt)}`);
+ document.getElementById('recentPayments').innerHTML=[...db.payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(clientName(p.clientId))}</td><td>${esc(unitName(p.unitId))}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.method)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">Платежей пока нет</td></tr>';
+ document.getElementById('dashboardUnits').innerHTML=db.units.slice(0,6).map(unitCard).join('')||'<div class="empty">Добавьте первую квартиру</div>';
+}
+function unitCard(u){return `<button class="unit ${u.status==='Свободна'?'free':u.status==='Забронирована'?'reserved':'sold'}" onclick="editUnit(${u.id})"><strong>${esc(u.number)}</strong><span class="meta">${esc(u.building)} · этаж ${u.floor}</span><span class="meta">${u.rooms} комн. · ${u.area} м²</span>${badge(u.status)}<span class="price">${money(u.price)}</span></button>`}
+function renderUnits(){const q=(document.getElementById('unitSearch')?.value||'').toLowerCase(),st=document.getElementById('unitStatusFilter')?.value||'';const units=db.units.filter(u=>(u.number+' '+u.building).toLowerCase().includes(q)&&(!st||u.status===st));document.getElementById('unitsGrid').innerHTML=units.map(unitCard).join('')||'<div class="empty">Квартиры не найдены</div>'}
+function renderClients(){const q=(document.getElementById('clientSearch')?.value||'').toLowerCase();document.getElementById('clientsTable').innerHTML=db.clients.filter(c=>(c.name+' '+c.phone).toLowerCase().includes(q)).map(c=>{const u=db.units.find(x=>x.clientId===c.id);return `<tr><td><b>${esc(c.name)}</b><div class="hint">${esc(c.note||'')}</div></td><td>${esc(c.phone||'—')}</td><td>${u?esc(u.number):'—'}</td><td>${u?money(u.price):'—'}</td><td>${u?money(paid(u.id)):'—'}</td><td>${u?money(balance(u)):'—'}</td><td><div class="row-actions"><button class="secondary small" onclick="editClient(${c.id})">Изменить</button><button class="small" onclick="openPaymentModal(${c.id})">Платёж</button></div></td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Клиенты не найдены</td></tr>'}
+function renderPayments(){const q=(document.getElementById('paymentSearch')?.value||'').toLowerCase();const list=[...db.payments].sort((a,b)=>b.date.localeCompare(a.date)).filter(p=>(clientName(p.clientId)+' '+unitName(p.unitId)+' '+p.method+' '+p.note).toLowerCase().includes(q));const total=db.payments.reduce((s,p)=>s+Number(p.amount||0),0),debt=db.units.filter(u=>u.status==='Продана').reduce((s,u)=>s+balance(u),0);document.getElementById('paymentStats').innerHTML=stat('Всего получено',money(total),'Сумма всех платежей')+stat('Задолженность',money(debt),'По проданным квартирам');document.getElementById('paymentsTable').innerHTML=list.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(clientName(p.clientId))}</td><td>${esc(unitName(p.unitId))}</td><td><b>${money(p.amount)}</b></td><td>${esc(p.method)}</td><td>${esc(p.note||'—')}</td><td><button class="danger small" onclick="deletePayment(${p.id})">Удалить</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">Платежей не найдено</td></tr>'}
+function renderReports(){const totalValue=db.units.reduce((s,u)=>s+Number(u.price||0),0),totalPaid=db.payments.reduce((s,p)=>s+Number(p.amount||0),0),debt=db.units.filter(u=>u.status==='Продана').reduce((s,u)=>s+balance(u),0);document.getElementById('reportStats').innerHTML=stat('Стоимость всех квартир',money(totalValue),'По указанным ценам')+stat('Поступления',money(totalPaid),'Все платежи')+stat('Остаток по проданным',money(debt),'Не учитывает свободные квартиры')+stat('Клиентов',db.clients.length,'В базе');document.getElementById('reportTable').innerHTML=db.units.map(u=>`<tr><td><b>${esc(u.number)}</b></td><td>${badge(u.status)}</td><td>${money(u.price)}</td><td>${esc(clientName(u.clientId))}</td><td>${money(paid(u.id))}</td><td>${money(balance(u))}</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Нет данных</td></tr>'}
+function openModal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modalBack').classList.add('open')}
+function closeModal(){document.getElementById('modalBack').classList.remove('open')}
+function field(label,name,value='',type='text',extra=''){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${extra}></div>`}
+function openUnitModal(id=null){const u=id?byId(db.units,id):{number:'',building:'Корпус A',floor:1,rooms:1,area:0,price:0,status:'Свободна',clientId:null};openModal(`<h2>${id?'Редактировать квартиру':'Добавить квартиру'}</h2><form id="unitForm" class="form-grid">${field('Номер квартиры','number',u.number,'text','required')}${field('Корпус / объект','building',u.building)}${field('Этаж','floor',u.floor,'number','min="0" required')}${field('Комнат','rooms',u.rooms,'number','min="0" required')}${field('Площадь, м²','area',u.area,'number','min="0" step="0.01" required')}${field('Цена, сомони','price',u.price,'number','min="0" step="0.01" required')}<div class="field"><label>Статус</label><select name="status"><option ${u.status==='Свободна'?'selected':''}>Свободна</option><option ${u.status==='Забронирована'?'selected':''}>Забронирована</option><option ${u.status==='Продана'?'selected':''}>Продана</option></select></div><div class="field"><label>Клиент</label><select name="clientId"><option value="">Не назначен</option>${db.clients.map(c=>`<option value="${c.id}" ${u.clientId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field full hint">Для статуса «Продана» рекомендуется выбрать клиента. При назначении клиента на квартиру его предыдущая квартира автоматически не освобождается — проверьте данные перед сохранением.</div><div class="field full modal-actions"><button type="button" class="secondary" onclick="closeModal()">Отмена</button><button type="submit">Сохранить</button></div></form>${id?`<div style="margin-top:10px"><button class="danger small" onclick="deleteUnit(${id})">Удалить квартиру</button></div>`:''}`);
+ document.getElementById('unitForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),number=String(f.get('number')).trim();if(db.units.some(x=>x.number.toLowerCase()===number.toLowerCase()&&x.id!==id)){toast('Такой номер квартиры уже есть');return}const clientId=f.get('clientId')?Number(f.get('clientId')):null;let data={number,building:f.get('building')||'Объект',floor:Number(f.get('floor')),rooms:Number(f.get('rooms')),area:Number(f.get('area')),price:Number(f.get('price')),status:f.get('status'),clientId};if(data.status==='Свободна')data.clientId=null;if(id)Object.assign(byId(db.units,id),data);else{data.id=db.nextId++;db.units.push(data)}if(data.clientId&&data.status==='Продана'){const other=db.units.find(x=>x.id!==id&&x.clientId===data.clientId&&x.status==='Продана');if(other){toast('Внимание: у клиента уже есть проданная квартира')}}save();closeModal();toast('Квартира сохранена')}}
+function editUnit(id){openUnitModal(id)}
+function deleteUnit(id){if(!confirm('Удалить квартиру? Связанные платежи тоже будут удалены.'))return;db.units=db.units.filter(u=>u.id!==id);db.payments=db.payments.filter(p=>p.unitId!==id);save();closeModal();toast('Квартира удалена')}
+function openClientModal(id=null){const c=id?byId(db.clients,id):{name:'',phone:'',note:''};openModal(`<h2>${id?'Изменить клиента':'Новый клиент'}</h2><form id="clientForm" class="form-grid">${field('ФИО','name',c.name,'text','required')}${field('Телефон','phone',c.phone)}<div class="field full"><label>Примечание / договор</label><textarea name="note" rows="3">${esc(c.note||'')}</textarea></div><div class="field full modal-actions"><button type="button" class="secondary" onclick="closeModal()">Отмена</button><button type="submit">Сохранить</button></div></form>${id?`<div style="margin-top:10px"><button class="danger small" onclick="deleteClient(${id})">Удалить клиента</button></div>`:''}`);document.getElementById('clientForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),data={name:String(f.get('name')).trim(),phone:String(f.get('phone')).trim(),note:String(f.get('note')).trim()};if(!data.name){toast('Введите ФИО');return}if(id)Object.assign(byId(db.clients,id),data);else{data.id=db.nextId++;db.clients.push(data)}save();closeModal();toast('Клиент сохранён')}}
+function editClient(id){openClientModal(id)}
+function deleteClient(id){if(db.units.some(u=>u.clientId===id)){toast('Сначала отвяжите клиента от квартиры');return}if(!confirm('Удалить клиента?'))return;db.clients=db.clients.filter(c=>c.id!==id);save();closeModal();toast('Клиент удалён')}
+function openPaymentModal(clientId=null){const possible=db.units.filter(u=>u.status!=='Свободна'||u.clientId);openModal(`<h2>Добавить платёж</h2><form id="paymentForm" class="form-grid"><div class="field full"><label>Клиент</label><select name="clientId" id="payClient" required><option value="">Выберите клиента</option>${db.clients.map(c=>`<option value="${c.id}" ${clientId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div><div class="field full"><label>Квартира</label><select name="unitId" id="payUnit" required><option value="">Сначала выберите клиента</option></select></div>${field('Дата','date',new Date().toISOString().slice(0,10),'date','required')}${field('Сумма, сомони','amount','','number','min="0.01" step="0.01" required')}<div class="field"><label>Способ оплаты</label><select name="method"><option>Банк</option><option>Наличные</option><option>Перевод</option><option>Другое</option></select></div><div class="field"><label>Примечание</label><input name="note" placeholder="Например, первый взнос"></div><div class="field full modal-actions"><button type="button" class="secondary" onclick="closeModal()">Отмена</button><button type="submit">Сохранить платёж</button></div></form><p class="hint">Платёж увеличивает сумму оплаты выбранной квартиры. Проверяйте сумму и клиента перед сохранением.</p>`);
+ const pc=document.getElementById('payClient'),pu=document.getElementById('payUnit');function fillUnits(){const c=Number(pc.value);const us=db.units.filter(u=>u.clientId===c);pu.innerHTML=us.length?us.map(u=>`<option value="${u.id}">${esc(u.number)} — долг ${money(balance(u))}</option>`).join(''):'<option value="">У клиента нет привязанной квартиры</option>'}pc.onchange=fillUnits;fillUnits();
+ document.getElementById('paymentForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),c=Number(f.get('clientId')),u=Number(f.get('unitId')),amount=Number(f.get('amount'));if(!byId(db.clients,c)||!byId(db.units,u)||byId(db.units,u).clientId!==c){toast('Выберите квартиру, закреплённую за клиентом');return}if(!(amount>0)){toast('Сумма должна быть больше нуля');return}db.payments.push({id:db.nextId++,clientId:c,unitId:u,date:f.get('date'),amount,method:f.get('method'),note:String(f.get('note')||'').trim()});save();closeModal();toast('Платёж сохранён')}}
+function deletePayment(id){if(!confirm('Удалить этот платёж?'))return;db.payments=db.payments.filter(p=>p.id!==id);save();toast('Платёж удалён')}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.style.display='none',2600)}
+function exportData(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amar-crm-backup.json';a.click();URL.revokeObjectURL(url);toast('Экспорт подготовлен')}
+function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!Array.isArray(x.units)||!Array.isArray(x.clients)||!Array.isArray(x.payments))throw Error();if(!confirm('Импорт заменит текущие данные. Продолжить?'))return;db=x;db.nextId=Number(db.nextId)||Math.max(1,...db.units.map(x=>x.id),...db.clients.map(x=>x.id),...db.payments.map(x=>x.id))+1;save();toast('Данные импортированы')}catch(err){alert('Не удалось импортировать файл. Выберите резервную копию Amar CRM в формате JSON.')}e.target.value=''};r.readAsText(file)}
+function downloadCSV(){const rows=[['Квартира','Статус','Цена','Клиент','Оплачено','Долг'],...db.units.map(u=>[u.number,u.status,u.price,clientName(u.clientId),paid(u.id),balance(u)])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='amar-crm-report.csv';a.click();URL.revokeObjectURL(url)}
+function resetData(){if(!confirm('Заменить текущие данные демонстрационными? Сначала сделайте экспорт, если данные важны.'))return;db=structuredClone(seed);save();toast('Демо-данные восстановлены')}
+renderAll();
+</script>
+</body>
+</html>
